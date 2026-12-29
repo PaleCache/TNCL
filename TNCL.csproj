@@ -2,6 +2,8 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <GameDir>C:\Program Files (x86)\Steam\steamapps\common\Sledders</GameDir>
+    <DebugType>none</DebugType>
+    <Version>0.1.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="$(GameDir)\MelonLoader\net35\MelonLoader.dll" Private="false" />

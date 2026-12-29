@@ -12,7 +12,11 @@ namespace WaypointTeleport
 
     static class RainbowName
     {
+        
+        const string PlainTag = "<b>"; 
         const int MaxBytes = 29;
+        public static bool HasTag(string text) => text != null &&
+            (text.EndsWith(PlainTag) || Regex.IsMatch(text, "<#(?=[0-9]*[A-F])[0-9A-F]{3}>"));          
         static readonly string[] PresetNames = { "Pink + baby blue", "Rainbow", "Red + white", "Green + purple",
             "Ice", "Fire", "Sunset", "Ocean", "Gold", "Toxic", "Purple + pink", "Red + black",
             "Red", "Blue", "Green", "Pink" };
@@ -65,7 +69,7 @@ namespace WaypointTeleport
                     int end = (i + 1) * name.Length / count;
                     if (end < name.Length && char.IsLowSurrogate(name[end])) end++;
                     if (end <= start) continue;
-                    result.Append("<#").Append(Colors[i % Colors.Length]).Append('>').Append(name, start, end - start);
+                   result.Append("<#").Append(Colors[i % Colors.Length].ToUpperInvariant()).Append('>').Append(name, start, end - start);
                     start = end;
                 }
                 return result.ToString();
@@ -91,16 +95,21 @@ namespace WaypointTeleport
                 }
             }
 
-            static void ColorIdentity(object __result)
-            {
-                var field = __result?.GetType().GetField("NIBABNKPEKH", All);
-                var name = field?.GetValue(__result) as string;
-                if (name == null || !enabled.Value) return;
-                name = Regex.Replace(name, "[<>]", "").Trim();
-                if (name.Length == 0) return;
-                var colored = Colorize(name);
-                field.SetValue(__result, colored);
-                MelonLogger.Msg($"Sending name {colored}");
-            }
+                static void ColorIdentity(object __result)
+                {
+                    var field = __result?.GetType().GetField("NIBABNKPEKH", All);
+                    var name = field?.GetValue(__result) as string;
+                       if (name == null || HasTag(name)) return;
+                        name = Regex.Replace(name, "[<>]", "").Trim();
+                        if (name.Length == 0) return;
+                        if (enabled.Value) name = Colorize(name);
+                        else
+                        {
+                            while (Encoding.UTF8.GetByteCount(name) > MaxBytes - PlainTag.Length) name = name.Substring(0, name.Length - 1);
+                            name += PlainTag;
+                        }
+                        field.SetValue(__result, name);
+                        MelonLogger.Msg($"Sending name {name}");
+                    }
     }
 }

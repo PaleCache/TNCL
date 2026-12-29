@@ -16,6 +16,7 @@ namespace WaypointTeleport
     {
         const int MaxListed = 15;
         List<Item> mainItems;
+        float mainScroll;
         int mainSelected;
         Action pageBack;
 
@@ -25,6 +26,7 @@ namespace WaypointTeleport
             public string Name;
             public Vector3 Last;
             public float Speed, SampledAt, LostAt;
+            public bool UsesMenu;
         }
         readonly List<Remote> remotes = new List<Remote>();
         float findRemotesAt;
@@ -58,14 +60,19 @@ namespace WaypointTeleport
             return null;
         }
 
-      
+        static bool HasMarker(Transform sled) =>
+        sled.root.GetComponentsInChildren<Component>(true).Any(part =>
+        part != null && part.GetType().Name.Contains("TextMesh") &&
+        RainbowName.HasTag(part.GetType().GetProperty("text")?.GetValue(part, null) as string));
+
+
         static string Plain(string text)
         {
             try { return text.Normalize(NormalizationForm.FormKC); }
-            catch (ArgumentException) { return text; } 
+            catch (ArgumentException) { return text; }
         }
 
-        
+
         static readonly Regex DashboardText = new Regex(@"^[\d\s.,:x/-]*(rpm|km/?h|kph|mph)[\d\s.,:x/-]*$", RegexOptions.IgnoreCase);
 
         static bool LooksLikeName(string text) =>
@@ -110,6 +117,7 @@ namespace WaypointTeleport
                     remote.LostAt = 0f;
                 }
                 remote.Name = name ?? remote.Name ?? $"Player {remotes.IndexOf(remote) + 1}";
+                remote.UsesMenu = HasMarker(body);
             }
             remotes.RemoveAll(r => r.LostAt > 0f && Time.unscaledTime - r.LostAt > 15f);
         }
@@ -181,7 +189,7 @@ namespace WaypointTeleport
                 float next = 0f;
                 list.Add(new Item
                 {
-                    Name = (IsFavorite(player.Name) ? "\u2605 " : "") + player.Name,
+                    Name = (IsFavorite(player.Name) ? "\u2605 " : "") + (player.UsesMenu ? "[TNCL] " : "") + player.Name,
                          Live = () =>
                          {
                              if (Time.unscaledTime >= next) { next = Time.unscaledTime + 0.25f; text = Bearing(player.Body); }
@@ -318,7 +326,7 @@ namespace WaypointTeleport
                 if (player.Body == null || (player != followed && !nameTags.Value)) continue;
                 var point = camera.WorldToScreenPoint(player.Body.position + Vector3.up * 2.5f);
                 bool visible = point.z > 0f && point.x >= 0f && point.x <= Screen.width && point.y >= 0f && point.y <= Screen.height;
-                string text = $"{player.Name}  {Vector3.Distance(camera.transform.position, player.Body.position):0} m";
+                string text = $"{(player.UsesMenu ? "[TNCL] " : "")}{player.Name}  {Vector3.Distance(camera.transform.position, player.Body.position):0} m";
                 if (visible)
                     Label(point.x, Screen.height - point.y, text, player == followed ? Yellow : Teal);
                 else if (player == followed)
@@ -339,7 +347,7 @@ namespace WaypointTeleport
 
         void ShowPage(List<Item> page)
         {
-            if (mainItems == null) { mainItems = items; mainSelected = selected; }
+            if (mainItems == null) { mainItems = items; mainSelected = selected; mainScroll = scroll; scroll = 0f; }
             items = page;
             pageBack = null;
             selected = 0;
@@ -358,6 +366,7 @@ namespace WaypointTeleport
             mainItems = null;
             pageBack = null;
             selected = mainSelected;
+            scroll = mainScroll;
         }
     }
 }

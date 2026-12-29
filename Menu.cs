@@ -115,7 +115,7 @@ namespace WaypointTeleport
                 };
 
 
-   
+
                 items.InsertRange(items.FindIndex(i => i.Header == "World and View"), TuningRows());
                 items.InsertRange(items.FindIndex(i => i.Name == "Reset Tuning"), SledFunRows());
                 items.Insert(items.FindIndex(i => i.Name == "Reset Tuning"), SledSoundRow());
@@ -124,7 +124,22 @@ namespace WaypointTeleport
                 {
                     new Item { Header = "Tricks", Name = "Backflip", Button = "Go", Select = Backflip },
                     new Item { Name = "Frontflip", Button = "Go", Select = Frontflip },
-                    new Item { Name = "Barrel Roll", Button = "Go", Select = BarrelRoll }
+                    new Item { Name = "Barrel Roll", Button = "Go", Select = BarrelRoll },
+                    new Item { Name = "360 Spin", Button = "Go", Select = Spin360 },
+                    new Item { Name = "Nod Yes", Button = "Go", Select = NodYes },
+                    new Item { Name = "Shake No", Button = "Go", Select = ShakeNo },
+                    new Item { Name = "Take a Bow", Button = "Go", Select = Bow },
+                    new Item { Name = "Happy Hops", Button = "Go", Select = HappyHops },
+                    new Item { Name = "Shimmy", Button = "Go", Select = Shimmy },
+                    new Item { Name = "Side Rock", Button = "Go", Select = SideRock },
+                    new Item { Name = "Dance Party", Button = "Go", Select = DanceParty },
+                    new Item { Name = "Double Backflip", Button = "Go", Select = DoubleBackflip },
+                    new Item { Name = "Corkscrew", Button = "Go", Select = Corkscrew },
+                    new Item { Name = "Helicopter", Button = "Go", Select = Helicopter },
+                    new Item { Name = "Victory Pose", Button = "Go", Select = VictoryPose },
+                    new Item { Name = "Tail Spin", Button = "Go", Select = TailSpin },
+                    new Item { Name = "Moonwalk", Button = "Go", Select = Moonwalk },
+                    new Item { Name = "Grand Finale", Button = "Go", Select = GrandFinale }
                 });
 
                 var pages = new List<List<Item>>();
@@ -240,7 +255,7 @@ namespace WaypointTeleport
                 if (toggle) { OpenMenu(); PlaySound(SelectSound); }
                 return menuOpen;
             }
-           
+
             if (!toggle && watched != null && ((tapped & (int)Button.B) != 0 || Pressed(0x1B))) { PlaySound(BackSound); StopSpectating(); return true; }
             if (!toggle && mainItems != null && ((tapped & (int)Button.B) != 0 || Pressed(0x1B))) { PlaySound(BackSound); GoBack(); return true; }
             if (toggle || (tapped & (int)Button.B) != 0 || Pressed(0x1B)) { PlaySound(BackSound); CloseMenu(false); return true; }

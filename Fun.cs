@@ -115,7 +115,7 @@ namespace WaypointTeleport
             if (gravityBackAt > 0f && Time.time >= gravityBackAt) EndChaosGravity();
             if (!chaosOn || menuOpen || noClip || funSled == null || Time.time < chaosAt) return;
             chaosAt = Time.time + ChaosEvery;
-            switch (UnityEngine.Random.Range(0, 8))
+            switch (UnityEngine.Random.Range(0, 9))
             {
                 case 0: chaosText = "LAUNCH!"; Jump(); break;
                 case 1: chaosText = "BACKFLIP!"; Backflip(); break;
@@ -124,6 +124,7 @@ namespace WaypointTeleport
                 case 4: chaosText = "TURBO!"; Shove(funSled.forward * 20f); break;
                 case 5: chaosText = "SIDE SWIPE!"; Shove(funSled.right * (UnityEngine.Random.value < 0.5f ? -10f : 10f) + Vector3.up * 3f); break;
                 case 6: chaosText = "FULL STOP!"; QuickStop(); break;
+                case 7: chaosText = "DANCE PARTY!"; DanceParty(); break;
                 default:
                     chaosText = "MOON GRAVITY!";
                     if (gravityBackAt == 0f) gravityBefore = gravity;

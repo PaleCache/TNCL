@@ -5,7 +5,7 @@ using MelonLoader;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[assembly: MelonInfo(typeof(WaypointTeleport.Mod), "TNCL", "0.1.0", "PaleCache")]
+[assembly: MelonInfo(typeof(WaypointTeleport.Mod), "TNCL", "0.1.1", "PaleCache")]
 [assembly: MelonGame]
 
 namespace WaypointTeleport
