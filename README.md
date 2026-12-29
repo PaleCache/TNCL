@@ -22,6 +22,7 @@
 3. Download `TNCL.dll` from the [Releases](../../releases) page.
 4. Put `TNCL.dll` in `Sledders/Mods`.
 5. Start the game and press **F5** or **R1 + D-pad Left** to open the menu.
+6. Controller support: Xbox (XInput) controllers work directly. For PlayStation, and other controllers, enable steam input.
 
 **Linux (Proton):** add this to the game's Steam launch options so MelonLoader loads:
 
