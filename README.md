@@ -62,7 +62,7 @@ WINEDLLOVERRIDES="version=n,b" %command%
 
 ### More
 - **No Clip:** fly your sled anywhere, with adjustable speed
-- **Tricks:** backflip, frontflip and barrel roll
+- **Tricks:** backflip, frontflip, barrel roll, 360 spin, nod yes, shake no, take a bow, happy hops, shimmy, side rock, dance party, double backflip, corkscrew, helicopter, victory pose, tail spin, moonwalk and grand finale
 - **Colored name:** 16 color presets, applied the next time you join. It is **on by default**
 - **Achievements:** unlock all. This changes your Steam account and the menu has no undo
 
